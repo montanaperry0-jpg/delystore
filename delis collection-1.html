@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delis Collections</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #f472b6;
+            --accent-dark: #db2777;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(to right, #fdf2f8, #fff7ed);
+            font-family: "Poppins", sans-serif;
+            color: #222;
+        }
+
+        .top-bar {
+            background-color: #000;
+            padding: 12px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            max-width: 980px;
+            margin: 40px auto 24px;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 60px 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+        }
+
+        .profile-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid #fbb6ce;
+            background: linear-gradient(135deg, #f9a8d4, #fdba74);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-circle.fallback::before {
+            content: "DC";
+            color: #fff;
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .title {
+            margin: 10px 0;
+            font-size: 32px;
+            color: #111;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .nav {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav button {
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            background: #edaf03;
+            color: #b91c1c;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            text-transform: capitalize;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .nav button:hover,
+        .nav button.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(244, 114, 182, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .section-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 12px 20px 40px;
+        }
+
+        .section {
+            display: none;
+            background: #fff;
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .section p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .gallery-grid img,
+        .placeholder-card {
+            width: 300px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-grid img:hover,
+        .placeholder-card:hover {
+            transform: scale(1.05);
+        }
+
+        .placeholder-card {
+            background: linear-gradient(135deg, #fbcfe8, #fed7aa);
+            display: flex;
+            align-items: end;
+            padding: 20px;
+            color: #7a284f;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .info-card {
+            background: linear-gradient(180deg, #fff7fb, #fffaf3);
+            border-radius: 20px;
+            padding: 20px;
+            color: var(--accent-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .map-copy {
+            padding: 20px 20px 0;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 320px;
+            border: 0;
+            display: block;
+            margin-top: 16px;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin: 16px 20px 20px;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                margin-top: 20px;
+                padding: 0 14px;
+            }
+
+            .header {
+                padding: 36px 20px;
+            }
+
+            .nav,
+            .section-wrap {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .nav button {
+                width: 100%;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .modal-content {
+            background: #fff;
+            margin: 8% auto;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .order-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #25D366;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cartItems div {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-bar {
+            max-width: 1180px;
+            margin: 10px auto 20px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 2px solid #f472b6;
+            outline: none;
+            font-size: 16px;
+            font-family: inherit;
+            transition: 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            border-color: #db2777;
+            box-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
+        }
+
+
+
+        
+
+        
+    </style>
+</head>
+
+<body>
+    <div class="top-bar">
+        📞 Call us: +233 59 600 5521
+        🛒 <span style="cursor:pointer;" onclick="openCart()">
+        Cart (<span id="cartCount">0</span>)
+    </span>
+    </div>
+
+    <div class="hero">
+        <div class="header">
+            <div class="profile-circle fallback">
+                <img src="bags logo.png" alt="Delis Collections Logo" onerror="this.style.display='none'; this.parentElement.classList.add('fallback');">
+            </div>
+
+            <h1 class="title">DELIS COLLECTIONS</h1>
+
+            <p class="subtitle">
+                Your Beauty, Your Style, Our Passion.
+            </p>
+        </div>
+    </div>
+
+    <div class="nav">
+        <button class="active" onclick="showSection('home', this)">Home</button>
+        <button onclick="showSection('about', this)">About</button>
+        <button onclick="showSection('wigs', this)">Wigs</button>
+        <button onclick="showSection('ladies-pants', this)">Ladies Pants</button>
+        <button onclick="showSection('ladies-bags', this)">Ladies Bags</button>
+        <button onclick="showSection('ladies-shoes', this)">Ladies Shoes</button>
+        <button onclick="showSection('tracking', this)">Track Your Shipping</button>
+        <button onclick="showSection('customer-care', this)">Customer Care</button>
+        <button onclick="showSection('traveling-bags', this)">Traveling Bags</button>
+        
+    </div>
+
+    <div class="search-bar">
+         <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+    </div>
+
+    <div class="section-wrap">
+        <section id="home" class="section active">
+            <h2>Welcome to Delis Collections</h2>
+            <p>
+                Explore stylish wigs, elegant ladies bags, beautiful shoes, comfortable pants, and travel essentials all in one place. We are here to help you look your best with pieces chosen for beauty, confidence, and everyday style.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Beautiful Picks</h3>
+                    <p>Fashion pieces chosen to help you stand out with confidence.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Friendly Support</h3>
+                    <p>Quick replies for orders, product questions, and delivery updates.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Easy Shopping</h3>
+                    <p>Simple browsing and clear sections for every collection.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2>About Delis Collections</h2>
+            <p>
+                Delis Collections is a beauty and fashion brand focused on helping customers express their style with confidence. From wigs and ladies pants to bags, shoes, and travel pieces, our goal is to bring elegance, comfort, and a personal touch to every order.
+            </p>
+        </section>
+
+        <section id="wigs" class="section">
+            <h2>Wigs</h2>
+            <div class="gallery-grid">
+                <img src="wig straight.jpg" alt="Straight wig" onclick="openModal('Straight Wig', 'GHS 250', 'wig straight.jpg')">
+                <img src="wig girl.jpg" alt="Styled wig" onclick="openModal('Styled wig', 'GHS 250', 'wig girl.jpg')">
+                <img src="blond wig.jpg" alt="Blond wig" onclick="openModal('Styled wig', 'GHS 450', 'blond wig.jpg')">
+                <img src="green wig.jpg" alt="Green wig" onerror="replaceWithCard(this, 'Green Wig')">
+                <img src="red wig.jpg" alt="Red wig" onerror="replaceWithCard(this, 'Red Wig')">
+            </div>
+        </section>
+
+        <section id="ladies-pants" class="section">
+            <h2>Ladies Pants</h2>
+            <div class="gallery-grid">
+                <img src="blue pants.jpg" alt="Blue ladies pants" onerror="replaceWithCard(this, 'Blue Pants')">
+                <img src="grey pants.jpg" alt="Grey ladies pants" onerror="replaceWithCard(this, 'Grey Pants')">
+                <img src="brown pants.jpg" alt="Brown ladies pants" onerror="replaceWithCard(this, 'Brown Pants')">
+            </div>
+        </section>
+
+      
+
+        <section id="ladies-bags" class="section">
+            <h2>Ladies Bags</h2>
+            <div class="gallery-grid">
+                <img src="ladies bag 1.jpeg" alt="Ladies bag 1" onerror="replaceWithCard(this, 'Ladies Bag')">
+                <img src="ladies bag 2.jpeg" alt="Ladies bag 2" onerror="replaceWithCard(this, 'Classic Bag')">
+                <img src="red ladies bag 4 .jpeg" alt="Red ladies bag" onerror="replaceWithCard(this, 'Red Bag')">
+                <img src="latest.jpg" alt="Latest ladies bag" onerror="replaceWithCard(this, 'Latest Bag')">
+                <img src="black bag.jpg" alt="Black bag" onerror="replaceWithCard(this, 'Black Bag')">
+            </div>
+        </section>
+
+        <section id="ladies-shoes" class="section">
+            <h2>Ladies Shoes</h2>
+            <p>Elegant heels, flats, and stylish everyday footwear can be featured here.</p>
+            <div class="gallery-grid">
+                 <img src="black and red.jpg" alt="black and red" onerror="replaceWithCard(this, 'black and red')">
+                 <img src="brown shoes.jpg" alt="brown shoes" onerror="replaceWithCard(this, 'brown shoes')">
+            </div>
+        </section>
+
+        <section id="tracking" class="section">
+            <h2>Track Your Shipping</h2>
+            <p>
+                Contact us with your name, item ordered, and delivery details to get an update on your package. We are available to help you check your shipment status and expected delivery progress.
+            </p>
+        </section>
+
+        <section id="traveling-bags" class="section">
+            <h2>Traveling Bags</h2>
+            <p>Perfect options for short trips, packing essentials, and stylish travel.</p>
+            <div class="gallery-grid">
+                <div class="placeholder-card">Travel Bag</div>
+                <div class="placeholder-card">Weekend Bag</div>
+                <div class="placeholder-card">Carry Bag</div>
+            </div>
+        </section>
+
+       
+        <section id="customer-care" class="section">
+            <h2>Customer Care</h2>
+            <p>We are here to help you anytime.</p>
+
+            <div class="info-grid">
+            <div class="info-card">
+            <h3>Call Us</h3>
+            <p>
+                <a href="tel:+233596005521">+233 59 600 5521</a><br>
+                <a href="tel:+233542773673">+233 54 277 3673</a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>WhatsApp</h3>
+            <p>
+                <a href="https://wa.me/233596005521" target="_blank">
+                    Chat with us on WhatsApp
+                </a>
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Fast Support</h3>
+            <p>
+                Share your name, item ordered, and delivery details so we can help you quickly.
+            </p>
+        </div>
+    </div>
+
+    <div style="margin-top:20px; border-radius:20px; overflow:hidden;">
+        <iframe 
+            src="https://www.google.com/maps?q=Accra,Ghana&output=embed"
+            width="100%" 
+            height="300" 
+            style="border:0;" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <p style="margin-top:15px;">
+        <a href="https://www.google.com/maps/search/?api=1&query=Accra,Ghana" target="_blank">
+            Open in Google Maps
+        </a>
+    </p>
+    </section>
+
+    
+   
+
+   
+
+    <script>
+        function showSection(id, button) {
+            const sections = document.querySelectorAll(".section");
+            const buttons = document.querySelectorAll(".nav button");
+
+            sections.forEach((section) => {
+                section.classList.toggle("active", section.id === id);
+            });
+
+            buttons.forEach((navButton) => {
+                navButton.classList.toggle("active", navButton === button);
+            });
+        }
+
+        function replaceWithCard(image, label) {
+            const card = document.createElement("div");
+            card.className = "placeholder-card";
+            card.textContent = label;
+            image.replaceWith(card);
+        }
+
+       
+
+        function closeModal() {
+           document.getElementById("productModal").style.display = "none";
+        }
+
+        let cart = [];
+        let currentProduct = {};
+
+
+        function openModal(title, price, imageSrc) {
+           document.getElementById("productModal").style.display = "block";
+
+           document.getElementById("modalTitle").innerText = title;
+           document.getElementById("modalPrice").innerText = price;
+           document.getElementById("modalImage").src = imageSrc;
+
+        currentProduct = { title, price, imageSrc };
+
+        const message = `Hello, I want to order: ${title} (${price})`;
+        const link = `https://wa.me/233596005521?text=${encodeURIComponent(message)}`;
+
+          document.getElementById("orderBtn").href = link;
+        }
+
+        function addToCart() {
+           cart.push(currentProduct);
+           document.getElementById("cartCount").innerText = cart.length;
+           alert(currentProduct.title + " added to cart!");
+        }
+
+        function openCart() {
+            document.getElementById("cartModal").style.display = "block";
+            updateCartUI();
+        }
+
+
+        function closeCart() {
+           document.getElementById("cartModal").style.display = "none";
+        }
+        
+        function updateCartUI() {
+            const container = document.getElementById("cartItems");
+            container.innerHTML = "";
+
+            let message = "🛍️ *New Order - Delis Collections*\n\n";
+            let total = 0;
+
+        cart.forEach((item, index) => {
+            const div = document.createElement("div");
+            div.style.marginBottom = "10px";
+
+           div.innerHTML = `
+               ${index + 1}. ${item.title} - ${item.price}
+               <button onclick="removeItem(${index})" style="margin-left:10px; background:red; color:white; border:none; border-radius:5px; cursor:pointer;">
+                   X
+               </button>
+            `;
+
+                container.appendChild(div);
+
+        
+            const priceNumber = parseInt(item.price.replace(/\D/g, ""));
+            total += priceNumber;
+ 
+            message += `${index + 1}. ${item.title} (${item.price})\n`;
+        });
+
+        const totalDiv = document.createElement("div");
+            totalDiv.style.marginTop = "15px";
+            totalDiv.style.fontWeight = "bold";
+            totalDiv.innerHTML = `Total: GHS ${total}`;
+            container.appendChild(totalDiv);
+
+    
+            message += `\nTotal: GHS ${total}`;
+
+        const link = `https://wa.me/233596005521?text=${encodeURIComponent(message)}`;
+            document.getElementById("checkoutBtn").href = link;
+        }
+
+        window.onclick = function(event) {
+            const productModal = document.getElementById("productModal");
+            const cartModal = document.getElementById("cartModal");
+
+        if (event.target === productModal) {
+            productModal.style.display = "none";
+        }
+
+        if (event.target === cartModal) {
+            cartModal.style.display = "none";
+        } 
+        }
+
+        
+
+        function removeItem(index) {
+            if (confirm("Remove this item from cart?")) {
+            cart.splice(index, 1);
+            document.getElementById("cartCount").innerText = cart.length;
+            updateCartUI();
+        }
+        }
+
+        function searchProducts() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let sections = document.querySelectorAll(".section");
+
+        sections.forEach(section => {
+            let items = section.querySelectorAll("img, .placeholder-card");
+            let sectionMatch = false;
+
+        items.forEach(item => {
+            let text = (item.alt || item.textContent || "").toLowerCase();
+
+            if (text.includes(input)) {
+                item.style.display = "block";
+                sectionMatch = true;
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+       
+        if (input === "") {
+            section.style.display = section.classList.contains("active") ? "block" : "none";
+            items.forEach(i => i.style.display = "");
+        } else {
+            section.style.display = sectionMatch ? "block" : "none";
+        }
+        });
+        }
+
+
+       
+        
+    </script>
+
+    
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <img id="modalImage" src="" alt="Product">
+
+        <h3 id="modalTitle"></h3>
+        <p id="modalPrice"></p>
+
+        <button onclick="addToCart()" class="order-btn" style="background:#111;">
+            Add to cart
+        </button>
+
+        <a id="orderBtn" target="_blank" class="order-btn">
+            Order on WhatsApp    
+        </a>
+    </div>
+</div>
+
+
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCart()">&times;</span>
+
+        <h3>Your Cart</h3>
+
+        <div id="cartItems"></div>
+
+        <br>
+
+        <a id="checkoutBtn" target="_blank" class="order-btn">
+            Checkout on WhatsApp
+        </a>
+    </div>
+</div>
+
+
+
+
+</body>
+</html>
